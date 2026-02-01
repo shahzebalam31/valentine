@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine for You 💘</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+    h1 {
+        font-size: 2.5rem;
+        color: white;
+        text-shadow: 2px 2px rgba(0,0,0,0.2);
+    }
+    button {
+        font-size: 1.3rem;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 12px;
+        transition: transform 0.2s ease;
+    }
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+    #noBtn {
+        background: #6c757d;
+        color: white;
+        position: absolute;
+    }
+    #gifContainer {
+        margin-top: 30px;
+        display: none;
+    }
+    #gifContainer img {
+        max-width: 320px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+
+<div>
+    <h1>Will you be my Valentine canim? 💘</h1>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">No</button>
+
+    <div id="gifContainer">
+        <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="Janice Happy Valentine's Day">
+        <h2 style="color:white;">Happy Valentine’s Day Canim 💕</h2>
+    </div>
+
+    <audio id="janiceLaugh" src="https://www.myinstants.com/media/sounds/janice-laugh.mp3"></audio>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const gifContainer = document.getElementById("gifContainer");
+    const laughAudio = document.getElementById("janiceLaugh");
+
+    function moveBtn() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveBtn);
+    noBtn.addEventListener("click", moveBtn);
+
+    yesBtn.addEventListener("click", () => {
+        gifContainer.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        document.querySelector("h1").textContent = "YAY!!! 😍";
+        laughAudio.play();
+    });
+</script>
+
+</body>
+</html>
